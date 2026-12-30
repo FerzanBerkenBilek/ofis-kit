@@ -3,7 +3,7 @@
 Boş bir Ubuntu sunucusuna, tmux içinde çalışan Claude Code terminallerinden oluşan bir ofis kurar. CEO terminali sunucuyu ve projeleri izler. Her projenin sabit bir CTO'su vardır; işi parçalara böler, engineer terminallerine dağıtır.
 
 - Komutlarda **BÜYÜK HARFLE** yazılanları kendi değerinle değiştir: `KULLANICI`, `SUNUCU`, `PROJE`, `BRANCH` gibi.
-- Adımları sırayla yap. **Beklenen** sonuç gelmezse ilerleme; bu sıra boş bir sunucuda baştan sona henüz denenmedi.
+- Adımları sırayla yap. **Beklenen** sonuç gelmezse ilerleme. 1-9. adımlar (GitHub girişi dışında) boş bir sunucuda denendi, proje ekleme bu sırayla henüz denenmedi.
 - Şifre, giriş kodu ve `.env` değerlerini sohbete yazma.
 
 **Bölümler:** [Gerekenler](#gerekenler) · [Kurulum](#kurulum) · [Proje ekleme](#proje-ekleme) · [Sorun giderme](#sorun-giderme) · [Bakım](#bakım) · [Sistem nasıl çalışır](#sistem-nasıl-çalışır)
@@ -128,6 +128,7 @@ mkdir -p ~/ofis && cd ~/ofis && claude
 ### 6. Sistemi kur
 
 ```bash
+sudo loginctl enable-linger "$USER"
 tar xzf ~/kurulum-paketi/ofis-kit.tar.gz -C ~
 cd ~/ofis-kit && bash install.sh
 cp ~/kurulum-paketi/ayar.env ~/.config/ofis/ayar.env
@@ -135,7 +136,7 @@ echo 'unbind -n MouseDown3Pane' >> ~/.tmux.conf
 bash verify.sh --board
 ```
 
-`sudo` kullanma. `unbind` satırı, yapıştırmayı bozan tmux sağ tık menüsünü kapatır.
+İlk satır, sen giriş yapmadan da Ofis'in sunucuyla açılmasını sağlar. Öteki satırlarda `sudo` kullanma. `unbind` satırı, yapıştırmayı bozan tmux sağ tık menüsünü kapatır.
 
 **Beklenen:** Son satır `SONUÇ: her şey yolunda`.
 
@@ -155,6 +156,8 @@ ofis-durum | grep -i sorun || echo "sorun yok"
 ```
 
 **Beklenen:** `ceo` açık, `docker ps` hata vermiyor, servis `active`, `sorun yok`. `kit` için uyarı çıkarsa önemseme, 9. adımda açılacak.
+
+Servis `activating` yazıyor ve `tmux ls` boşsa hata değildir: Ofis ağı ve saatin eşitlenmesini bekliyor. Birkaç dakika sonra tekrar bak.
 
 ### 8. Panoyu aç
 
@@ -186,12 +189,24 @@ Sunucunun durumu nasıl, açık proje var mı?
 kit-ac
 ```
 
-```text
-Bu klasör ofis-kit'in kaynağı, bakımından sen sorumlusun. KURULUM.md ve
-KULLANIM.md'yi oku. Hiçbir şeyi değiştirme, kısa özet ver.
+İlk açılışta `kit oturumu 30 saniyede açılmadı` yazabilir. Oturum açılmıştır, senden cevap bekliyordur. Gir:
+
+```bash
+tmux attach -t kit
 ```
 
-`kit-ac` hata verirse `cd ~/ofis-kit && claude` ile aç, aynı mesajı gönder, `/exit` ile çık ve `kit-ac`'ı yeniden çalıştır.
+1. Güven sorusunda **Yes** de.
+2. İzinsiz çalışma (bypass permissions) uyarısı çıkarsa **Yes, I accept** seç. Hazır seçenek "No" olabilir.
+3. Gönder:
+
+```text
+Bu klasör ofis-kit'in kaynağı, bakımından sen sorumlusun. KURULUM.md ve
+kit/docs/KULLANIM.md'yi oku. Hiçbir şeyi değiştirme, kısa özet ver.
+```
+
+4. Cevap gelince `Ctrl+B`, sonra `D` ile çık. `/exit` yazma, oturum açık kalsın.
+
+**Beklenen:** `kit-ac --no-attach` komutu `Kit oturumu zaten açık` yazar.
 
 **Sistem hazır.** Bundan sonrası her proje için tekrarlanır.
 
