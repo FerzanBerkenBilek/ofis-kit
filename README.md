@@ -4,7 +4,7 @@
 
 Ofis is a Claude Code team that lives on your own server. In the evening you write a job to the CTO. The CTO splits it, a team works on the parts side by side, and the result is merged and tested. In the morning one thing is left for you: the approval.
 
-*Ofis* is Turkish for *office*. You can click through the board yourself in the **[interactive tour](https://ferzanberkenbilek.github.io/ofis-kit/)** (in Turkish).
+*Ofis* is Turkish for *office*. You can click through the board yourself in the **[interactive tour](https://ferzanberkenbilek.github.io/ofis-kit/)**.
 
 ## Real terminals, not agents
 
@@ -51,7 +51,7 @@ Type `ofis` and the board opens. You see every project, every ticket and every e
 
 It all runs over SSH, so your phone works too. The board rearranges itself for narrow screens.
 
-> The pictures on this page are drawn in English. The board, the commands and the guides themselves are in Turkish.
+> The pictures and the tour are drawn in English. The real board, the commands and their messages are in Turkish. The setup guide [explains the words](server-setup.md#turkish-words-you-will-see) you will meet.
 
 ## The last word is yours
 
@@ -108,8 +108,8 @@ git config --global user.email "you@example.com"
 **3. Ofis.**
 
 ```bash
-git clone https://github.com/FerzanBerkenBilek/ofis-kit.git ~/kurulum-paketi
-tar xzf ~/kurulum-paketi/ofis-kit.tar.gz -C ~
+git clone https://github.com/FerzanBerkenBilek/ofis-kit.git ~/ofis-package
+tar xzf ~/ofis-package/ofis-kit.tar.gz -C ~
 cd ~/ofis-kit && bash install.sh && bash verify.sh --board
 ```
 
@@ -123,7 +123,7 @@ proje-ac store <repo> <branch>
 ofis
 ```
 
-The long version, with expected results, project environments and troubleshooting, is in [sunucuya-sistem-kurulumu.md](sunucuya-sistem-kurulumu.md) (Turkish, fourteen steps).
+The long version, with expected results, project environments and troubleshooting, is in [server-setup.md](server-setup.md) (fourteen steps). There is a [Turkish version](sunucuya-sistem-kurulumu.md) too.
 
 ## What is in here
 
@@ -131,7 +131,8 @@ The long version, with expected results, project environments and troubleshootin
 |---|---|
 | [`ofis-kit.tar.gz`](ofis-kit.tar.gz) | Ofis itself: the board, the commands, the roles, the locks and their tests |
 | [`ayar.env`](ayar.env) | The settings, for a look before you install |
-| [`sunucuya-sistem-kurulumu.md`](sunucuya-sistem-kurulumu.md) | The full installation guide, in Turkish |
+| [`server-setup.md`](server-setup.md) | The full setup guide |
+| [`sunucuya-sistem-kurulumu.md`](sunucuya-sistem-kurulumu.md) | The same guide in Turkish |
 | `index.html` | The interactive tour |
 | `images/` | The animations on this page |
 
@@ -141,6 +142,6 @@ The long version, with expected results, project environments and troubleshootin
 - One server, one person. All sessions run as the same Linux user.
 - The locks guard against accidents. They do not stop a script that is written to get around them.
 - Ofis does not deploy and does not open pull requests. Those steps stay with you.
-- The order of steps has not been tried from start to finish on an empty server yet. If a step does not show what it should, stop there.
+- The installation in the full guide has been tried on an empty server. Its steps for adding a project have not been tried in that order yet. If a step does not show what it should, stop there.
 
 Ofis is a custom setup that runs on top of Claude Code. It is not an Anthropic product.
